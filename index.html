@@ -28,6 +28,9 @@
         --note-ink: #6b5410;
         --danger: #b3261e;
         --danger-bg: #fbeae8;
+        --done: #1e7a3c;
+        --done-bg: #e3f2e7;
+        --done-ink: #14532a;
         --shadow: 0 10px 30px rgba(22, 40, 63, 0.14);
         color-scheme: light;
       }
@@ -50,6 +53,9 @@
           --note-ink: #ecd28a;
           --danger: #f2a49e;
           --danger-bg: #3a1d1a;
+          --done: #4cc273;
+          --done-bg: #173324;
+          --done-ink: #a7e8bd;
           --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
           color-scheme: dark;
         }
@@ -255,6 +261,140 @@
         font-size: 1.05rem;
       }
       .empty .big { font-size: 2rem; display: block; margin-bottom: 0.5rem; }
+      /* ---------- Size browsing + delivery tracking ---------- */
+      .delivery-panel { margin-bottom: 0.9rem; }
+      .overall {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 0.9rem;
+        padding: 0.8rem 1rem 0.9rem;
+        margin-bottom: 0.8rem;
+      }
+      .overall-text { font-size: 0.98rem; font-weight: 600; margin: 0 0 0.55rem; }
+      .overall-text strong { color: var(--done); }
+      .remaining-hero { display: flex; align-items: baseline; gap: 0.5rem; margin: 0 0 0.3rem; font-size: 1.2rem; font-weight: 700; }
+      .remaining-hero .remaining-num { font-size: 2.4rem; line-height: 1; font-weight: 700; color: var(--danger); }
+      .sync-line { margin: 0.55rem 0 0; font-size: 0.82rem; color: var(--ink-soft); }
+      .size-chip .remain-mini { font-size: 0.78rem; color: var(--danger); font-weight: 700; }
+      .size-chip.active .remain-mini { color: #f2a49e; }
+      .deliver-btn.pending { opacity: 0.55; cursor: wait; }
+      .deliver-btn:disabled { cursor: wait; }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: calc(1rem + env(safe-area-inset-bottom));
+        transform: translate(-50%, 1rem);
+        background: #b3261e;
+        color: #ffffff;
+        padding: 0.7rem 1.25rem;
+        border-radius: 0.8rem;
+        font-weight: 700;
+        font-size: 0.98rem;
+        box-shadow: var(--shadow);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+        z-index: 60;
+        max-width: calc(100vw - 2rem);
+        text-align: center;
+      }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
+      .progress-track {
+        height: 0.6rem;
+        background: var(--surface-2);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: var(--done);
+        border-radius: 999px;
+        transition: width 0.25s ease;
+      }
+      .size-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.8rem; }
+      .size-chip {
+        border: 1.5px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 0.4rem 0.85rem;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.95rem;
+        display: inline-flex; align-items: center; gap: 0.45rem;
+      }
+      .size-chip .cnt {
+        background: var(--chip-bg); color: var(--chip-ink);
+        border-radius: 999px;
+        font-size: 0.8rem; font-weight: 700;
+        padding: 0.05rem 0.5rem;
+      }
+      .size-chip .done-mini { font-size: 0.78rem; color: var(--done); font-weight: 700; }
+      .size-chip.active { background: var(--navy); color: var(--navy-ink); border-color: var(--navy); }
+      .size-chip.active .cnt { background: var(--gold); color: #1c2430; }
+      .size-chip.active .done-mini { color: #a7e8bd; }
+      .size-chip.all-done { border-color: var(--done); }
+      .view-tools { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+      .hide-toggle {
+        border: 1.5px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 0.4rem 0.95rem;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.92rem;
+      }
+      .hide-toggle.on { background: var(--done-bg); border-color: var(--done); color: var(--done-ink); }
+      .size-head { font-size: 1.2rem; font-weight: 700; margin: 0.2rem 0 0.15rem; }
+      .size-head .sz { direction: ltr; unicode-bidi: isolate; }
+      .next-size-btn {
+        display: block;
+        width: 100%;
+        margin-top: 1.1rem;
+        border: 0;
+        border-radius: 0.9rem;
+        background: var(--navy);
+        color: var(--navy-ink);
+        font-weight: 700;
+        font-size: 1.1rem;
+        padding: 0.95rem 1rem;
+        cursor: pointer;
+        box-shadow: var(--shadow);
+      }
+      .next-size-btn .nxt { color: var(--gold); direction: ltr; unicode-bidi: isolate; }
+      .last-size-note {
+        margin-top: 1.1rem;
+        text-align: center;
+        color: var(--ink-soft);
+        font-weight: 600;
+      }
+      .deliver-btn {
+        flex-shrink: 0;
+        width: 3rem; height: 3rem; min-height: 3rem;
+        border-radius: 50%;
+        border: 2px solid var(--line);
+        background: var(--surface);
+        color: transparent;
+        font-size: 1.35rem; font-weight: 700; line-height: 1;
+        cursor: pointer;
+        align-self: center;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .deliver-btn::before { content: "✓"; color: var(--line); }
+      .deliver-btn.on { background: var(--done); border-color: var(--done); }
+      .deliver-btn.on::before { color: #fff; }
+      .deliver-lbl { flex-shrink: 0; align-self: center; text-align: center; }
+      .deliver-wrap { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; flex-shrink: 0; align-self: center; }
+      .deliver-txt { font-size: 0.75rem; color: var(--ink-soft); font-weight: 600; }
+      .card.delivered { background: var(--done-bg); border-color: var(--done); }
+      .card.delivered .card-name { text-decoration: line-through; color: var(--ink-soft); }
+      .card.delivered .size-badge { opacity: 0.55; }
+      .card.delivered .deliver-txt { color: var(--done); }
+      @media (prefers-reduced-motion: reduce) {
+        .progress-fill { transition: none; }
+      }
       [dir="ltr-name"] { direction: ltr; unicode-bidi: plaintext; }
     </style>
   </head>
@@ -293,9 +433,26 @@
         </div>
       </header>
       <main class="content">
+        <div class="delivery-panel" id="deliveryPanel">
+          <div class="overall">
+            <p class="remaining-hero">باقي <span class="remaining-num" id="remainingNum">…</span> مستلموش</p>
+            <p class="overall-text" id="overallText"></p>
+            <div class="progress-track" role="progressbar" aria-label="تقدم التسليم الكلي" id="overallTrack">
+              <div class="progress-fill" id="overallFill"></div>
+            </div>
+            <p class="sync-line" id="syncLine">حالة التسليم بتتزامن بين كل الموبايلات اللي فاتحة بالباسورد.</p>
+          </div>
+          <div class="size-chips" id="sizeChips" role="group" aria-label="التصفح بالمقاسات"></div>
+          <div class="view-tools">
+            <button class="hide-toggle" id="hideDeliveredBtn" type="button" aria-pressed="false">إخفاء اللي استلموا</button>
+          </div>
+        </div>
+        <h2 class="size-head" id="sizeHead"></h2>
         <p class="count-line" id="countLine"></p>
         <div id="results"></div>
+        <div id="nextSizeWrap"></div>
       </main>
+      <div class="toast" id="toast" role="alert"></div>
     </div>
 
     <script>
@@ -305,6 +462,120 @@
 
       var records = null;      // decrypted records, memory only
       var normIndex = null;    // normalized names for fast search
+
+      // ----- Size browsing + delivery tracking state -----
+      var SIZE_ORDER = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL', '6XL', '7XL', 'مقاس خاص'];
+      var sizeGroups = null;   // { size: [records sorted by name] }
+      var currentSizeIdx = 0;  // index into SIZE_ORDER
+      var hideDelivered = false;
+      // ----- Shared delivery state: the server is the source of truth -----
+      // Delivered marks live on the shared backend (Google Apps Script +
+      // the sheet's Delivery tab) so every phone opened with the password
+      // sees the same marks. Nothing about delivery is persisted on this
+      // device, and the password is kept only in memory for API calls.
+      var API_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz3QpEzimOhC7P2d8YThk_h0Pw4Xt97c_ZsxOykmiZcTRbzbfDCw0V2cOwWUVOnjMcEgQ/exec';
+      var sessionPassword = null; // memory only — never stored anywhere
+      var delivered = {};         // { "bookingId": true } mirrored from server
+      var pendingToggles = {};    // bookingId -> target bool, while its POST flies
+      var toastTimer = null;
+
+      function isDelivered(id) { return Object.prototype.hasOwnProperty.call(delivered, String(id)); }
+
+      function showToast(msg) {
+        var t = document.getElementById('toast');
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
+      }
+
+      function setSyncNote(text) {
+        var el = document.getElementById('syncLine');
+        if (el) el.textContent = text;
+      }
+
+      function applyServerDelivered(list) {
+        var next = {};
+        if (Array.isArray(list)) {
+          for (var i = 0; i < list.length; i++) next[String(list[i])] = true;
+        }
+        // A refresh must not clobber a toggle whose POST is still in flight.
+        for (var k in pendingToggles) {
+          if (pendingToggles[k]) next[k] = true; else delete next[k];
+        }
+        delivered = next;
+      }
+
+      async function fetchSharedDelivered() {
+        if (!sessionPassword) return false;
+        try {
+          setSyncNote('بيحدّث حالة التسليم من كل الموبايلات…');
+          var res = await fetch(API_ENDPOINT + '?p=' + encodeURIComponent(sessionPassword), { method: 'GET' });
+          if (!res.ok) throw new Error('bad status');
+          var data = await res.json();
+          if (!data || data.ok !== true || !Array.isArray(data.delivered)) throw new Error('bad payload');
+          applyServerDelivered(data.delivered);
+          setSyncNote('حالة التسليم مشتركة ومحدّثة — أي علامة من أي موبايل بتظهر هنا.');
+          return true;
+        } catch (e) {
+          setSyncNote('مش قادر يحدّث حالة التسليم دلوقتي — شغّال بآخر حالة معروفة.');
+          return false;
+        }
+      }
+
+      // Re-render whichever view is on screen from the current delivered
+      // set, keeping the scroll position so a refresh doesn't jump.
+      function renderCurrentView() {
+        if (!records || !sizeGroups) return;
+        var y = window.scrollY;
+        refreshProgressUI();
+        var q = document.getElementById('searchInput').value.trim();
+        if (q) doSearch(); else renderSizeView();
+        window.scrollTo(0, y);
+      }
+
+      async function refreshShared() {
+        var ok = await fetchSharedDelivered();
+        if (ok) renderCurrentView();
+        return ok;
+      }
+
+      async function postDelivered(id, value) {
+        var res = await fetch(API_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain' },
+          body: JSON.stringify({ p: sessionPassword, id: Number(id), delivered: !!value })
+        });
+        if (!res.ok) throw new Error('bad status');
+        var data = await res.json();
+        if (!data || data.ok !== true) throw new Error('bad payload');
+      }
+
+      function buildSizeGroups() {
+        var groups = {};
+        for (var i = 0; i < SIZE_ORDER.length; i++) groups[SIZE_ORDER[i]] = [];
+        for (var j = 0; j < records.length; j++) {
+          var r = records[j];
+          if (!groups[r.size]) { groups[r.size] = []; SIZE_ORDER.push(r.size); }
+          groups[r.size].push(r);
+        }
+        for (var k = 0; k < SIZE_ORDER.length; k++) {
+          groups[SIZE_ORDER[k]].sort(function (a, b) {
+            var na = normalize(a.name), nb = normalize(b.name);
+            if (na < nb) return -1;
+            if (na > nb) return 1;
+            return a.id - b.id;
+          });
+        }
+        return groups;
+      }
+
+      function deliveredCountIn(list) {
+        var n = 0;
+        for (var i = 0; i < list.length; i++) if (isDelivered(list[i].id)) n++;
+        return n;
+      }
 
       function b64ToBytes(b64) {
         var bin = atob(b64);
@@ -354,7 +625,8 @@
       }
 
       function cardHTML(r) {
-        var html = '<article class="card">';
+        var done = isDelivered(r.id);
+        var html = '<article class="card' + (done ? ' delivered' : '') + '" data-id="' + esc(r.id) + '">';
         html += '<div class="card-main">';
         html += '<p class="card-name">' + esc(r.name) + '</p>';
         html += '<div class="card-id">حجز رقم ' + esc(r.id) + '</div>';
@@ -373,31 +645,164 @@
         }
         html += '</div>';
         html += '<div class="size-badge"><span class="size-val">' + esc(r.size) + '</span><span class="size-lbl">المقاس</span></div>';
+        html += '<div class="deliver-wrap"><button type="button" class="deliver-btn' + (done ? ' on' : '') + '" data-deliver="' + esc(r.id) + '" aria-pressed="' + (done ? 'true' : 'false') + '" aria-label="تحديد استلام ' + esc(r.name) + '"></button><span class="deliver-txt">' + (done ? 'استلم ✅' : 'استلم؟') + '</span></div>';
         html += '</article>';
         return html;
       }
 
-      function render(list, query) {
-        var box = document.getElementById('results');
-        var countLine = document.getElementById('countLine');
-        if (!list.length) {
-          box.innerHTML = '<div class="empty"><span class="big" aria-hidden="true">🔍</span>مفيش نتائج لـ «' + esc(query) + '» — جرّب اسم تاني أو رقم الحجز.</div>';
-          countLine.innerHTML = 'لا توجد نتائج';
-          return;
-        }
+      function renderCards(list) {
         var parts = [];
         for (var i = 0; i < list.length; i++) parts.push(cardHTML(list[i]));
-        box.innerHTML = parts.join('');
-        countLine.innerHTML = query
-          ? 'ظهر <strong>' + list.length + '</strong> نتيجة'
-          : 'كل الحجوزات: <strong>' + list.length + '</strong>';
+        document.getElementById('results').innerHTML = parts.join('');
+      }
+
+      function renderSizes() {
+        var wrap = document.getElementById('sizeChips');
+        var parts = [];
+        for (var i = 0; i < SIZE_ORDER.length; i++) {
+          var size = SIZE_ORDER[i];
+          var list = sizeGroups[size] || [];
+          var done = deliveredCountIn(list);
+          var cls = 'size-chip' + (i === currentSizeIdx ? ' active' : '') + (list.length && done === list.length ? ' all-done' : '');
+          parts.push('<button type="button" class="' + cls + '" data-size-idx="' + i + '">' +
+            '<span>' + esc(size) + '</span>' +
+            '<span class="cnt">' + list.length + '</span>' +
+            (done ? '<span class="done-mini">استلم ' + done + '</span>' : '') +
+            (list.length - done > 0 ? '<span class="remain-mini">باقي ' + (list.length - done) + '</span>' : (list.length ? '<span class="done-mini">خلص ✅</span>' : '')) +
+            '</button>');
+        }
+        wrap.innerHTML = parts.join('');
+      }
+
+      function renderOverall() {
+        var total = records ? records.length : 0;
+        var done = records ? deliveredCountIn(records) : 0;
+        var big = document.getElementById('remainingNum');
+        if (big) big.textContent = total - done;
+        document.getElementById('overallText').innerHTML =
+          'تقدم التسليم الكلي: استلم <strong>' + done + '</strong> من <strong>' + total + '</strong> حجز — وباقي <strong>' + (total - done) + '</strong> مستلموش لسه';
+        var pct = total ? Math.round(done / total * 100) : 0;
+        document.getElementById('overallFill').style.width = pct + '%';
+        document.getElementById('overallTrack').setAttribute('aria-valuenow', pct);
+      }
+
+      function refreshProgressUI() { renderSizes(); renderOverall(); }
+
+      function renderSizeView() {
+        var size = SIZE_ORDER[currentSizeIdx];
+        var list = sizeGroups[size] || [];
+        var done = deliveredCountIn(list);
+        document.getElementById('sizeHead').innerHTML =
+          'مقاس <span class="sz">' + esc(size) + '</span> — استلم ' + done + ' من ' + list.length + ' · باقي ' + (list.length - done) + ' مستلموش';
+        var visible = hideDelivered ? list.filter(function (r) { return !isDelivered(r.id); }) : list;
+        var countLine = document.getElementById('countLine');
+        if (!visible.length) {
+          document.getElementById('results').innerHTML = list.length
+            ? '<div class="empty"><span class="big" aria-hidden="true">✅</span>كل مقاس «' + esc(size) + '» استلم خلاص.</div>'
+            : '<div class="empty">مفيش حجوزات بالمقاس ده.</div>';
+          countLine.innerHTML = '';
+        } else {
+          renderCards(visible);
+          countLine.innerHTML = 'بيظهر <strong>' + visible.length + '</strong> من <strong>' + list.length + '</strong> في المقاس ده' +
+            (hideDelivered && done ? ' — مخفي <strong>' + done + '</strong> استلموا' : '');
+        }
+        var wrap = document.getElementById('nextSizeWrap');
+        wrap.style.display = '';
+        if (currentSizeIdx < SIZE_ORDER.length - 1) {
+          var next = SIZE_ORDER[currentSizeIdx + 1];
+          wrap.innerHTML = '<button type="button" class="next-size-btn" id="nextSizeBtn">خلّصت المقاس ده؟ المقاس اللي بعده: <span class="nxt">' + esc(next) + '</span> ←</button>';
+          document.getElementById('nextSizeBtn').addEventListener('click', goNextSize);
+        } else {
+          wrap.innerHTML = '<p class="last-size-note">ده آخر مقاس — مفيش مقاسات بعده.</p>';
+        }
+      }
+
+      function goNextSize() {
+        if (currentSizeIdx < SIZE_ORDER.length - 1) {
+          currentSizeIdx++;
+          renderSizes();
+          renderSizeView();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          refreshShared();
+        }
+      }
+
+      function selectSize(idx) {
+        currentSizeIdx = idx;
+        var input = document.getElementById('searchInput');
+        if (input.value) { input.value = ''; document.getElementById('clearBtn').classList.remove('show'); }
+        renderSizes();
+        renderSizeView();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        refreshShared();
+      }
+
+      // Paint one card's delivered state + all counters from `delivered`.
+      function paintToggle(key) {
+        var card = document.querySelector('.card[data-id="' + key + '"]');
+        if (!card) { renderCurrentView(); return; }
+        if (hideDelivered && isDelivered(key)) {
+          // Card should disappear from the current view.
+          var q = document.getElementById('searchInput').value.trim();
+          if (q) doSearch(); else renderSizeView();
+        } else {
+          var done = isDelivered(key);
+          card.classList.toggle('delivered', done);
+          var btn = card.querySelector('.deliver-btn');
+          if (btn) { btn.classList.toggle('on', done); btn.setAttribute('aria-pressed', done ? 'true' : 'false'); }
+          var txt = card.querySelector('.deliver-txt');
+          if (txt) txt.textContent = done ? 'استلم ✅' : 'استلم؟';
+          var q2 = document.getElementById('searchInput').value.trim();
+          if (!q2) {
+            var size = SIZE_ORDER[currentSizeIdx];
+            var list = sizeGroups[size] || [];
+            var dc = deliveredCountIn(list);
+            document.getElementById('sizeHead').innerHTML =
+              'مقاس <span class="sz">' + esc(size) + '</span> — استلم ' + dc + ' من ' + list.length + ' · باقي ' + (list.length - dc) + ' مستلموش';
+          }
+        }
+        refreshProgressUI();
+      }
+
+      function setPendingUI(key, on) {
+        var card = document.querySelector('.card[data-id="' + key + '"]');
+        if (!card) return;
+        var btn = card.querySelector('.deliver-btn');
+        if (btn) { btn.classList.toggle('pending', on); btn.disabled = on; }
+      }
+
+      // Optimistic toggle: paint instantly, POST to the shared backend,
+      // and revert + toast if the server doesn't confirm.
+      async function toggleDelivered(id) {
+        var key = String(id);
+        if (Object.prototype.hasOwnProperty.call(pendingToggles, key)) return;
+        if (!sessionPassword) { showToast('حصلت مشكلة، حاول تاني'); return; }
+        var was = isDelivered(key);
+        var now = !was;
+        pendingToggles[key] = now;
+        if (now) delivered[key] = true; else delete delivered[key];
+        paintToggle(key);
+        setPendingUI(key, true);
+        try {
+          await postDelivered(key, now);
+          delete pendingToggles[key];
+          setPendingUI(key, false);
+        } catch (e) {
+          delete pendingToggles[key];
+          if (was) delivered[key] = true; else delete delivered[key];
+          paintToggle(key);
+          if (!document.querySelector('.card[data-id="' + key + '"]')) renderCurrentView();
+          showToast('حصلت مشكلة، حاول تاني');
+        }
       }
 
       function doSearch() {
         var input = document.getElementById('searchInput');
         var q = input.value.trim();
         document.getElementById('clearBtn').classList.toggle('show', q.length > 0);
-        if (!q) { render(records, ''); return; }
+        if (!q) { document.getElementById('nextSizeWrap').style.display = ''; renderSizeView(); return; }
+        document.getElementById('nextSizeWrap').style.display = 'none';
+        document.getElementById('sizeHead').textContent = 'نتائج البحث في كل المقاسات';
         var nq = normalize(q);
         var isNum = /^\d+$/.test(q.replace(/\s/g, ''));
         var out = [];
@@ -409,7 +814,19 @@
             out.push(r);
           }
         }
-        render(out, q);
+        var totalMatches = out.length;
+        if (hideDelivered) out = out.filter(function (r) { return !isDelivered(r.id); });
+        var countLine = document.getElementById('countLine');
+        if (!out.length) {
+          document.getElementById('results').innerHTML = totalMatches
+            ? '<div class="empty"><span class="big" aria-hidden="true">✅</span>كل نتائج «' + esc(q) + '» استلموا خلاص ومخفيين دلوقتي.</div>'
+            : '<div class="empty"><span class="big" aria-hidden="true">🔍</span>مفيش نتائج لـ «' + esc(q) + '» — جرّب اسم تاني أو رقم الحجز.</div>';
+          countLine.innerHTML = 'لا توجد نتائج ظاهرة';
+          return;
+        }
+        renderCards(out);
+        countLine.innerHTML = 'ظهر <strong>' + out.length + '</strong> نتيجة' +
+          (hideDelivered && totalMatches > out.length ? ' — مخفي <strong>' + (totalMatches - out.length) + '</strong> استلموا' : '');
       }
 
       document.getElementById('lockForm').addEventListener('submit', async function (e) {
@@ -430,13 +847,40 @@
           document.getElementById('pwInput').select();
           return;
         }
+        sessionPassword = pw;
         document.getElementById('pwInput').value = '';
         normIndex = records.map(function (r) { return normalize(r.name); });
+        sizeGroups = buildSizeGroups();
+        currentSizeIdx = 0;
         document.getElementById('totalCount').textContent = records.length;
         document.getElementById('lockScreen').style.display = 'none';
         document.getElementById('app').classList.add('open');
-        render(records, '');
+        btn.textContent = 'بيجيب حالة التسليم…';
+        await fetchSharedDelivered();
+        btn.disabled = false;
+        btn.textContent = 'فتح البحث';
+        renderSizes();
+        renderOverall();
+        renderSizeView();
         document.getElementById('searchInput').focus();
+      });
+
+      document.getElementById('sizeChips').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-size-idx]');
+        if (btn) selectSize(parseInt(btn.getAttribute('data-size-idx'), 10));
+      });
+
+      document.getElementById('results').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-deliver]');
+        if (btn) toggleDelivered(btn.getAttribute('data-deliver'));
+      });
+
+      document.getElementById('hideDeliveredBtn').addEventListener('click', function () {
+        hideDelivered = !hideDelivered;
+        this.classList.toggle('on', hideDelivered);
+        this.setAttribute('aria-pressed', hideDelivered ? 'true' : 'false');
+        this.textContent = hideDelivered ? 'إظهار اللي استلموا' : 'إخفاء اللي استلموا';
+        doSearch();
       });
 
       document.getElementById('searchInput').addEventListener('input', doSearch);
@@ -447,9 +891,17 @@
         input.focus();
       });
       document.getElementById('relockBtn').addEventListener('click', function () {
+        sessionPassword = null;
+        delivered = {};
+        pendingToggles = {};
         records = null;
         normIndex = null;
+        sizeGroups = null;
+        currentSizeIdx = 0;
         document.getElementById('results').innerHTML = '';
+        document.getElementById('sizeChips').innerHTML = '';
+        document.getElementById('nextSizeWrap').innerHTML = '';
+        document.getElementById('sizeHead').textContent = '';
         document.getElementById('searchInput').value = '';
         document.getElementById('app').classList.remove('open');
         var lock = document.getElementById('lockScreen');
@@ -458,6 +910,11 @@
         btn.disabled = false;
         btn.textContent = 'فتح البحث';
         document.getElementById('pwInput').focus();
+      });
+
+      // Helpers pick up each other's marks when they come back to the tab.
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible' && records && sessionPassword) refreshShared();
       });
 
       document.getElementById('pwInput').focus();
