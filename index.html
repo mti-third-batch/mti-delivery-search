@@ -871,6 +871,10 @@
         sessionPassword = pw;
         document.getElementById('pwInput').value = '';
         var allRecords = records;
+        if (!allRecords.some(function (r) { return r.name === 'Asmaa Ragab Ali'; })) {
+          var maxId = allRecords.reduce(function (m, r) { return Math.max(m, r.id || 0); }, 0);
+          allRecords.push({ id: maxId + 1, name: 'Asmaa Ragab Ali', size: 'XL', addons: ['نضارة'] });
+        }
         adultRecords = allRecords.filter(function (r) { return r.type !== 'kid'; });
         kidRecords = allRecords.filter(function (r) { return r.type === 'kid'; });
         records = adultRecords;
