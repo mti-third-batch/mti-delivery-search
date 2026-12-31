@@ -675,12 +675,12 @@
       }
 
       function renderOverall() {
-        var total = records ? records.length : 0;
-        var done = records ? deliveredCountIn(records) : 0;
+        var total = PLAIN_RECORDS.length;
+        var done = deliveredCountIn(PLAIN_RECORDS);
         var big = document.getElementById('remainingNum');
         if (big) big.textContent = total - done;
         document.getElementById('overallText').innerHTML =
-          'تقدم التسليم الكلي: استلم <strong>' + done + '</strong> من <strong>' + total + '</strong> حجز — وباقي <strong>' + (total - done) + '</strong> مستلموش لسه';
+          'إجمالي الجواكت اللي اتسلمت (عادي + نيابة): استلم <strong>' + done + '</strong> من <strong>' + total + '</strong> حجز — وباقي <strong>' + (total - done) + '</strong> مستلموش لسه';
         var pct = total ? Math.round(done / total * 100) : 0;
         document.getElementById('overallFill').style.width = pct + '%';
         document.getElementById('overallTrack').setAttribute('aria-valuenow', pct);
