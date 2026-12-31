@@ -485,7 +485,7 @@
       // the sheet's Delivery tab) so every phone opened with the password
       // sees the same marks. Nothing about delivery is persisted on this
       // device, and the password is kept only in memory for API calls.
-      var API_ENDPOINT = 'REPLACE_WITH_NEW_DELIVERY_STATUS_EXEC_URL'; // new separate sheet: تسليم الجواكت — مين استلم ومين لسه
+      var API_ENDPOINT = 'https://script.google.com/macros/s/AKfycbw58wLANZpwwCGIAhK2pecdq79GaqMXdzvrfmcQCGdYxp77tm7BxAuv7E-dMQtwcqd3/exec'; // new separate sheet: تسليم الجواكت — مين استلم ومين لسه
       var sessionPassword = null; // memory only — never stored anywhere
       var delivered = {};         // { "bookingId": true } mirrored from server
       var pendingToggles = {};    // bookingId -> target bool, while its POST flies
